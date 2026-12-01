@@ -46,7 +46,7 @@ _gcai_model() {
   fi
   local dir model
   dir="$(jq -rn --arg d "$PWD" '$d | @uri')"
-  model="$(opencode api get "/api/config?directory=$dir" 2>/dev/null | jq -r '
+  model="$(opencode api get "/api/config?location%5Bdirectory%5D=$dir" 2>/dev/null | jq -r '
     [.[] | select(.type == "document" and .info.model != null) | .info.model] | last // empty
     | if type == "string" then . else "\(.providerID)/\(.model)" + (if .variant then "#\(.variant)" else "" end) end
   ' 2>/dev/null)"

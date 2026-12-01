@@ -19,7 +19,8 @@ mkdir -p "$TMP/bin" "$TMP/state/opencode" "$TMP/repo"
 cat > "$TMP/bin/opencode" <<'EOF'
 #!/usr/bin/env zsh
 if [[ $1 == api && $2 == get && $3 == /api/config* ]]; then
-  print -r -- "${FAKE_CONFIG:-[]}"
+  # OpenCode reads the folder only from location[directory].
+  [[ $3 == "/api/config?location%5Bdirectory%5D=$FAKE_DIR" ]] && print -r -- "${FAKE_CONFIG:-[]}"
 elif [[ $1 == run ]]; then
   if [[ $4 == --model ]]; then print -r -- "$5"; else print -r -- -; fi > "$FAKE_LOG.model"
   cat > /dev/null
@@ -30,6 +31,7 @@ fi
 EOF
 chmod +x "$TMP/bin/opencode"
 export PATH="$TMP/bin:$PATH" XDG_STATE_HOME="$TMP/state" FAKE_LOG="$TMP/log"
+export FAKE_DIR=$(jq -rn --arg d "$TMP/repo" '$d | @uri')
 unset GCAI_MODEL FAKE_CONFIG
 source "$ROOT/shell/git.zsh"
 
