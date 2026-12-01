@@ -119,7 +119,7 @@ function Conversation(props: { context: Context; sessionID: string; initial: Tur
         <box flexDirection="column" gap={1} paddingLeft={2} paddingRight={2} paddingTop={1} paddingBottom={1}>
           <For each={turns()}>{(turn) => <box flexDirection="column" gap={1}>
             <text fg={context.theme.text.muted} wrapMode="word">You: {turn.question}</text>
-            <markdown syntaxStyle={syntax} content={turn.answer} conceal internalBlockMode="top-level"
+            <markdown syntaxStyle={syntax} content={turn.answer} conceal
               tableOptions={{ style: "grid", cellPaddingX: 1 }} fg={context.theme.text.base} />
           </box>}</For>
         </box>
