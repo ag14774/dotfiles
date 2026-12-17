@@ -15,7 +15,8 @@
 # Resurrected sessions run their commands immediately (the autostart attaches
 # with --force-run-commands), so only commands that are safe to rerun pass:
 #   opencode (the TUI)  -> ade agent --resume (carry on with this folder's conversation)
-#   hx / helix          -> unchanged (reopens the same files)
+#   hx / helix          -> hx, found on PATH: ~/.local/bin/hx, with the project's
+#                          .venv (reopens the same files)
 #   anything else       -> nothing (git log, dev servers, rm ... are not rerun)
 set -fu
 
@@ -29,5 +30,5 @@ case "${command##*/}" in
       "" | -*) printf '%s\n' "$HOME/.local/bin/ade agent --resume" ;;
     esac
     ;;
-  hx | helix) printf '%s\n' "$RESURRECT_COMMAND" ;;
+  hx | helix) printf 'hx%s\n' "${RESURRECT_COMMAND#"$command"}" ;;
 esac
