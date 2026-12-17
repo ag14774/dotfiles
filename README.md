@@ -92,6 +92,7 @@ bar shows the agents' statuses; `zsh tests/run.zsh` passes.
 | Helix `+ g`, `+ r`, `g u`, `Ctrl-↑↓`    | the git hunk under the cursor; run the buffer; go to the parent class's method; move lines        |
 | `/btw`                                  | a side question in OpenCode, outside the conversation                                              |
 | `gh`                                    | the GitHub CLI as the account a repository names in `gh.user`                                      |
+| `hx`                                    | Helix with the project's `.venv/bin` first on PATH: Pyright and Ruff use its Python and versions   |
 
 Helix doesn't reload files agents change: `Ctrl-r` reloads them all,
 dropping unsaved edits.
@@ -103,7 +104,7 @@ dropping unsaved edits.
   `tuicr/`, `git/`, `ghostty/`, `fzf/`, `glow/`, `starship.toml`,
   `opencode/` (`cli.json.example`, `/btw`), `ade/config.json` (tab names),
   `.editorconfig` (for every repository under `$HOME`), and in
-  `.local/bin/` `gh` and `zellij-sync-bars`.
+  `.local/bin/` `gh`, `hx` and `zellij-sync-bars`.
 - `shell/*.zsh`: the zsh setup, `wt*` (short names for `ade worktree`, with
   completions), `ocreload`, `zreset`, `gcai`, `mdview` and `cheat`.
 - `install.sh`, `install/`, `Brewfile`: the installer.
