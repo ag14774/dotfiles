@@ -1,0 +1,47 @@
+#!/bin/sh
+# hx -- Helix, with the project's virtualenv first on PATH.
+#
+# Helix's language servers find python and their tools on PATH: Pyright uses
+# the first python, Ruff is the first ruff. In a Python project (the nearest
+# folder above $PWD with a .venv or a pyproject.toml), this puts its .venv/bin
+# first, so they use the project's interpreter, packages and pinned tools. It
+# does so before the .venv exists too: once `uv sync` creates it,
+# `:lsp-restart` picks it up. Elsewhere, PATH stays as it is.
+set -fu
+
+# The real Helix: the next hx on PATH after this script (reached through a link,
+# or through another copy of it earlier on PATH), or the first other hx when
+# this script isn't on PATH; else helix, as Arch names it.
+real='' first='' seen=''
+IFS=:
+for dir in $PATH; do
+  file=${dir:-.}/hx
+  if ! [ -f "$file" ] || ! [ -x "$file" ]; then
+    continue
+  elif [ "$file" -ef "$0" ]; then
+    seen=1
+  elif [ -n "$seen" ]; then
+    real=$file
+    break
+  elif [ -z "$first" ]; then
+    first=$file
+  fi
+done
+unset IFS
+[ -n "$seen" ] || real=$first
+if [ -z "$real" ] && ! real=$(command -v helix); then
+  printf 'hx: no Helix (hx or helix) on PATH besides %s\n' "$0" >&2
+  exit 127
+fi
+
+dir=$PWD
+while :; do
+  if [ -d "$dir/.venv" ] || [ -f "$dir/pyproject.toml" ]; then
+    PATH=$dir/.venv/bin:$PATH
+    export PATH
+    break
+  fi
+  [ -n "$dir" ] || break
+  dir=${dir%/*}
+done
+exec "$real" "$@"

@@ -276,6 +276,8 @@ Multi-step workflows and the reasoning. The individual keys are in the tables ab
 
 **Sort imports + drop unused (Python):** `Space a` → *Ruff: Organize imports* (or *Fix all*) → `:w`. On `:w`, ruff only **formats** (like Black); it does not sort or prune imports. To automate, chain `ruff check --fix` into `ruff format` via `formatter` in `~/.config/helix/languages.toml`.
 
+**Python language servers use the project's `.venv`:** ★ `hx` starts Helix with the `.venv/bin` of the nearest folder above with a `.venv` or `pyproject.toml` first on PATH, so Pyright and Ruff run with the project's Python, packages and pinned versions. In a new worktree, `:lsp-restart` once `uv sync` (or `make init`) has created the `.venv`.
+
 **Registers hiding in the tables above:** `Space y`/`Space p`/`Space R` are the `+` clipboard register. `R` *reads* the `"` register; `Alt-d`/`Alt-c` delete/change *without writing* `"` (same effect as `"_d`/`"_c`).
 
 **Jump to an overridden method, and back:** ★ `gu` on (or inside) an overriding `def` jumps to the parent class's version — following the MRO across files and into `.venv` libraries (e.g. a `rich` or `pydantic` base class). It's a small Jedi script (`~/.config/helix/goto-super.py`) wired to `:open` via `%sh{}`, since Helix has no LSP type-hierarchy jump yet; if there's no super-method it leaves the cursor put. `Ctrl-o` jumps back, `Ctrl-i` forward — the jumplist also records `gd`/`gr`/`/`/`G`, and `Ctrl-s` bookmarks the current spot (per split).

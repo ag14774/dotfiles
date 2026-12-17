@@ -52,7 +52,7 @@ machine, and what is never committed: [README.md](README.md).
   history goes in commit messages. Small commits, each one working.
 - Bash for scripts (`set -euo pipefail`), zsh for `shell/`; shellcheck
   clean, and formatted with
-  `shfmt -w -i 2 -ci install.sh install/*.sh shell/*.sh config/.config/zellij/*.sh config/.config/helix/*.sh config/.local/bin/gh`.
+  `shfmt -w -i 2 -ci install.sh install/*.sh shell/*.sh config/.config/zellij/*.sh config/.config/helix/*.sh config/.local/bin/gh config/.local/bin/hx`.
 - `.editorconfig` for the rest.
 
 ## Tests

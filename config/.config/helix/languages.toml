@@ -2,9 +2,10 @@
 #
 # Global default for Python = pyright (types) + ruff (lint/format).
 # Both respect each project's own config: ruff reads pyproject.toml/ruff.toml,
-# pyright reads [tool.pyright]/pyrightconfig.json and AUTO-DETECTS the
-# project's ./.venv -- so `cd <worktree>; $EDITOR .` picks up the right interpreter
-# with no direnv.
+# pyright reads [tool.pyright]/pyrightconfig.json. Both come from PATH, and
+# pyright uses the first python on it: ~/.local/bin/hx puts the project's
+# .venv/bin first, so they run the project's pinned versions with its
+# interpreter and packages (`:lsp-restart` once `uv sync` creates the .venv).
 #
 # Per-repo override: drop a `.helix/languages.toml` in a repo (it's merged with
 # this file and lives in the repo tree, so all worktrees inherit it). Example to
